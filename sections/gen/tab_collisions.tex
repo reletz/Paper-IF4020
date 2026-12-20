@@ -1,0 +1,31 @@
+\begin{table}[tbp]
+\caption{Output collisions of the 64-bit round function}
+\label{tab:collisions}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+F & $b$ & Colliding outputs & Max. $p_0$ & Mean $p_0$ \\
+\midrule
+SP & 8 & 0 & 0.0000 & 0.0000 \\
+SP & 7 & 0 & 0.0173 & 0.0039 \\
+SP & 6 & 0 & 0.0334 & 0.0117 \\
+SP & 4 & 117 & 0.1025 & 0.0588 \\
+\midrule
+SPSP & 8 & 0 & 0.0000 & 0.0000 \\
+SPSP & 7 & 0 & 0.0173 & 0.0040 \\
+SPSP & 6 & 0 & 0.0339 & 0.0121 \\
+SPSP & 4 & 1693 & 0.1101 & 0.0632 \\
+\midrule
+SD1 & 8 & 0 & 0.0000 & 0.0000 \\
+SD1 & 7 & 0 & 0.0103 & 0.0005 \\
+SD1 & 6 & 0 & 0.0215 & 0.0015 \\
+SD1 & 4 & 114 & 0.0786 & 0.0079 \\
+\midrule
+SD2 & 8 & 0 & 0.0071 & 0.0005 \\
+SD2 & 7 & 0 & 0.0068 & 0.0005 \\
+SD2 & 6 & 0 & 0.0061 & 0.0005 \\
+SD2 & 4 & 118 & 0.0063 & 0.0005 \\
+\bottomrule
+\end{tabular}
+\end{table}

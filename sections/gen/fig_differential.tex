@@ -1,0 +1,17 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=0.72\columnwidth, xlabel={Quantizer resolution $b$ (bits)}, ylabel={Maximum DP}, ymode=log, xtick={4,5,6,7,8}, grid=major, legend pos=south east, legend style={font=\footnotesize}]
+\addplot[blue, mark=o] coordinates {(4,0.093750) (6,0.054688) (7,0.046875) (8,0.070312)};
+\addlegendentry{SP}
+\addplot[red, mark=square] coordinates {(4,0.109009) (6,0.033539) (7,0.016754) (8,0.003662)};
+\addlegendentry{SPSP}
+\addplot[teal, mark=triangle] coordinates {(4,0.082546) (6,0.031704) (7,0.023605) (8,0.026535)};
+\addlegendentry{SD1}
+\addplot[black, mark=*] coordinates {(4,0.014656) (6,0.005116) (7,0.004944) (8,0.005016)};
+\addlegendentry{SD2}
+\end{axis}
+\end{tikzpicture}
+\caption{Maximum differential probability of the scaled-down round function against the quantizer resolution $b$}
+\label{fig:dp}
+\end{figure}

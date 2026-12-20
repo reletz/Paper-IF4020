@@ -1,0 +1,31 @@
+\section{Background and Related Work}\label{sec:background}
+
+\subsection{Delta-Sigma Modulation in Secure Transmission}
+A quantum noise stream cipher (QNSC) provides secure communication by encrypting the plaintext with stream cryptography and hiding the ciphertext in unavoidable analog noise \cite{luo2024}. Luo \textit{et al.} combined QNSC with delta-sigma modulation (DSM) and optical chaos, which allows a high-order ciphertext signal to be transmitted as a low-order signal \cite{luo2024}.
+
+In their scheme, encryption is an XOR between the signal and a random key, and the key is taken from a running key expanded from a seed key that is assumed to be pre-shared and secure \cite{luo2024}. The encrypted signal is then processed by the DSM \cite{luo2024}. The quantization noise introduced by the modulator is used to mask the ciphertext \cite{luo2024}.
+
+The authors observe that this noise is definite for the same input sequence and a fixed modulator, and describe this as a potential security concern \cite{luo2024}. To address it, they continuously change the modulator parameters using a chaotic random sequence \cite{luo2024}. In short, the modulator in that scheme operates on data that has already been encrypted.
+
+\subsection{The Sigma-Delta Loop}
+A temporal sigma-delta converter consists of an oversampled modulator followed by a negative feedback loop that shapes the quantization noise with a high-pass filter \cite{rao2021}. In this paper we use only the discrete first-order form of the loop as a design template,
+\begin{equation}
+  v_n = v_{n-1} + x_n - y_{n-1}, \qquad y_n = Q(v_n),
+  \label{eq:loop}
+\end{equation}
+where $x_n$ is the input, $v_n$ the accumulator state, $y_n$ the output, and $Q$ the quantizer. Two elements of \eqref{eq:loop} are of interest: a state that accumulates the difference between the input and the previous output, and a quantizer that discards information.
+
+\subsection{Feistel Networks}
+A Feistel network is a multi-round structure that divides the input block into two parts, operates on only one of them in each round, and swaps the halves between rounds \cite{thakor2020}. The structure is invertible even when its round functions are not \cite{beyne2023}. This property makes it possible to place a lossy quantizer inside a round function.
+
+Since a Feistel structure applies non-linearity to only one half of the state in each round, it usually needs more rounds than a substitution-permutation network to keep a comparable safety margin \cite{thakor2020}. The round function itself can be very small. Simon, for example, follows a Feistel structure whose round function is built from word rotations, a bitwise AND, and XOR \cite{leurent2021}.
+
+\subsection{Differential Probability and Avalanche Criteria}
+For a round function $R$, the probability that an input difference $\delta$ leads to an output difference $\delta'$ is \cite{leurent2021}
+\begin{equation}
+  \Pr[\delta \rightarrow \delta'] = \Pr_x\,[R(x) \oplus R(x \oplus \delta) = \delta'].
+  \label{eq:dp}
+\end{equation}
+The case $\delta \neq 0$ and $\delta' = 0$ is a collision of two inputs. It cannot occur when $R$ is bijective, so it is the first quantity to examine when $R$ is lossy.
+
+The strict avalanche criterion (SAC) requires each output bit to change with a probability close to 0.5 when a single input bit is flipped \cite{waheed2024}. The cited definition is stated for S-boxes; in this paper we apply it to the whole block cipher.

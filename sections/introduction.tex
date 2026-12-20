@@ -1,0 +1,15 @@
+\section{Introduction}\label{sec:intro}
+Connected objects such as industrial controllers, sensor nodes, and smart cards collect and exchange data with or without human interaction \cite{thakor2020}. These objects are exposed to security attacks, and cryptography can be one of the effective measures to guarantee the confidentiality, integrity, and authentication of the data that passes through them \cite{thakor2020}. A block cipher is one of the basic primitives for the confidentiality part of this task.
+
+Sigma-delta, or delta-sigma, modulation has recently appeared in secure communication. Luo \textit{et al.} encrypt data with a running key and then use a delta-sigma modulator to carry the ciphertext, with the quantization noise serving as a mask \cite{luo2024}. The running key in that design is expanded from a seed key that is assumed to be secure \cite{luo2024}. The authors also identify the definite nature of the modulator noise as a potential security concern \cite{luo2024}.
+
+In that work, the modulator stands after encryption. It does not address whether the sigma-delta loop can itself serve as the keyed transformation inside a cipher, or what the loop would contribute there. This paper studies that question for a block cipher. A quantizer is lossy by nature, and a Feistel network does not require its round function to be invertible \cite{beyne2023}, so the loop can be placed in a Feistel round function without giving up decryption. We ask two questions:
+
+\begin{itemize}
+  \item \textbf{RQ1:} Does a sigma-delta loop in a Feistel round function improve diffusion compared with the same round function without the loop?
+  \item \textbf{RQ2:} How does the resolution of the quantizer, from bijective to lossy, affect the avalanche effect, the SAC, output collisions, and differential probability?
+\end{itemize}
+
+The contributions of this paper are a 128-bit Feistel block cipher whose round function is a keyed sigma-delta loop with a configurable quantizer, and an experimental comparison that isolates the effect of the loop and of the quantizer resolution. This is a design study based on statistical measurements. It gives no security proof, and it does not claim that the cipher is lightweight or ready for practical use.
+
+The rest of this paper is organized as follows. Section~\ref{sec:background} reviews the background and related work. Section~\ref{sec:design} presents the proposed cipher. Section~\ref{sec:setup} describes the experimental setup, Section~\ref{sec:results} discusses the results, and Section~\ref{sec:conclusion} concludes the paper.

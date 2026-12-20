@@ -1,0 +1,31 @@
+\begin{table}[tbp]
+\caption{Exhaustive results on the 16-bit scaled-down round function, averaged over 8 keys}
+\label{tab:differential}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+F & $b$ & Image fraction & Max. DP & Max. DP, $\delta'{=}0$ \\
+\midrule
+SP & 8 & 1.0000 & 0.0703 & 0.0000 \\
+SP & 7 & 0.2500 & 0.0469 & 0.0156 \\
+SP & 6 & 0.0625 & 0.0547 & 0.0312 \\
+SP & 4 & 0.0039 & 0.0938 & 0.0938 \\
+\midrule
+SPSP & 8 & 1.0000 & 0.0037 & 0.0000 \\
+SPSP & 7 & 0.1662 & 0.0168 & 0.0168 \\
+SPSP & 6 & 0.0380 & 0.0335 & 0.0335 \\
+SPSP & 4 & 0.0023 & 0.1090 & 0.1090 \\
+\midrule
+SD1 & 8 & 1.0000 & 0.0265 & 0.0000 \\
+SD1 & 7 & 0.2500 & 0.0236 & 0.0120 \\
+SD1 & 6 & 0.0625 & 0.0317 & 0.0245 \\
+SD1 & 4 & 0.0039 & 0.0825 & 0.0825 \\
+\midrule
+SD2 & 8 & 0.6335 & 0.0050 & 0.0050 \\
+SD2 & 7 & 0.2456 & 0.0049 & 0.0049 \\
+SD2 & 6 & 0.0625 & 0.0051 & 0.0051 \\
+SD2 & 4 & 0.0039 & 0.0147 & 0.0147 \\
+\bottomrule
+\end{tabular}
+\end{table}
