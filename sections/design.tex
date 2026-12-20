@@ -5,7 +5,7 @@ The cipher has a 128-bit block, a 128-bit key, and 16 Feistel rounds. The plaint
 \begin{equation}
   L_i = R_{i-1}, \qquad R_i = L_{i-1} \oplus F(R_{i-1}, K_i),
 \end{equation}
-where $K_i$ is a 64-bit round key. The ciphertext is $R_{16} \,\|\, L_{16}$. Decryption runs the same network with the round keys in reverse order. It works for any $F$, since a Feistel network stays invertible when its round functions are not \cite{beyne2023}.
+where $K_i$ is a 64-bit round key. The ciphertext is $R_{16} \,\|\, L_{16}$. Decryption runs the same network with the round keys in reverse order. It works for any $F$, because undoing a round never requires inverting $F$ \cite{beyne2023}.
 
 \subsection{Quantizer}
 Let $S$ be the AES S-box, an invertible non-linear byte substitution \cite{nist197}. The quantizer with a resolution of $b$ bits is defined on a byte $v$ as
@@ -26,7 +26,7 @@ The 64-bit input of $F$ is treated as a stream of eight 8-bit samples $x_0, \dot
   y_n &= Q_b(v_n \oplus k_{n \bmod 8}),
 \end{aligned}
 \end{equation}
-for $n = 0, \dots, 8p-1$, starting from $v_{-1} = y_{-1} = 0$. Fig.~\ref{fig:loop} shows one step. The parameter $p$ is the number of passes over the input and plays the role of an oversampling ratio. Only the last eight outputs are kept. With $p = 1$, output byte $y_n$ depends on $x_0, \dots, x_n$ only. With $p = 2$, the second pass starts from a state that already depends on all input bytes.
+for $n = 0, \dots, 8p-1$, starting from $v_{-1} = y_{-1} = 0$. Fig.~\ref{fig:loop} shows one step. The parameter $p$ is the number of passes over the input; it is only loosely analogous to an oversampling ratio. Only the last eight outputs are kept. With $p = 1$, output byte $y_n$ depends on $x_0, \dots, x_n$ only. With $p = 2$, the second pass starts from a state that already depends on all input bytes.
 
 \begin{figure}[tbp]
 \centering

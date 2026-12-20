@@ -4,7 +4,7 @@ The cipher and all tests are written in C++17. Test data come from the 64-bit Me
 \subsection{Avalanche Effect and SAC}
 For the avalanche effect, we take 1000 random pairs of key and plaintext. Each of the 128 plaintext bits and each of the 128 key bits is flipped in turn, and we record the percentage of ciphertext bits that change. The test is repeated with the cipher reduced to $r = 1, \dots, 16$ rounds.
 
-The SAC test \cite{waheed2024} is stricter, since it looks at every pair of input and output bits separately. For each of the $128 \times 128$ pairs we estimate, over $N = 4000$ samples, the probability that the output bit changes when the plaintext bit is flipped. With $\sigma = 0.5/\sqrt{N}$, we count the cells that deviate from 0.5 by more than $4\sigma$. Among 16\,384 cells of an ideal random function, about one is expected to exceed this limit by chance.
+Our SAC test is stricter than the avalanche average, since it looks at every pair of input and output bits separately. For each of the $128 \times 128$ pairs we estimate, over $N = 4000$ samples, the probability that the output bit changes when the plaintext bit is flipped. With $\sigma = 0.5/\sqrt{N}$, we count the cells that deviate from 0.5 by more than $4\sigma$. Among 16\,384 cells of an ideal random function, about one is expected to exceed this limit by chance.
 
 \subsection{Collisions of the Round Function}
 Two tests are run on the full 64-bit $F$. First, $2^{20}$ random inputs are evaluated under one random key and the outputs that repeat are counted. Second, for each of the $8 \times 255 = 2040$ input differences confined to a single byte, we estimate
@@ -14,7 +14,7 @@ Two tests are run on the full 64-bit $F$. First, $2^{20}$ random inputs are eval
 from 4096 random pairs of input and round key. We report the maximum and the mean of $p_0$ over these differences.
 
 \subsection{Scaled-Down Differential Analysis}
-The differential probability in \eqref{eq:dp} \cite{leurent2021} cannot be computed exhaustively for a 64-bit function. We therefore build a 16-bit version of $F$ with two sample bytes and two key bytes, in which the transposition is replaced by an exchange of one nibble between the bytes. For each variant we evaluate all $2^{16}$ inputs and all $2^{16}-1$ non-zero input differences, and record the fraction of the output space that is reached, the maximum differential probability, and the maximum probability of a zero output difference. The values are averaged over 8 random keys.
+Computing the differential probability in \eqref{eq:dp} exhaustively is not practical for a 64-bit function, since every input difference alone would require $2^{64}$ inputs. We therefore build a 16-bit version of $F$ with two sample bytes and two key bytes, in which the transposition is replaced by an exchange of one nibble between the bytes. For each variant we evaluate all $2^{16}$ inputs and all $2^{16}-1$ non-zero input differences, and record the fraction of the output space that is reached, the maximum differential probability, and the maximum probability of a zero output difference. The values are averaged over 8 random keys.
 
 \subsection{Speed}
 Speed is measured on a single thread of an Intel Core i5-12500H, with GCC 16.2.1 and the options \texttt{-O3 -march=native}. Each variant encrypts $2^{19}$ blocks with 16 rounds, and every ciphertext is used as the next plaintext. We report the median of five runs. The implementation is straightforward C++ without bit slicing or vector instructions.
