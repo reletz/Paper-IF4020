@@ -16,9 +16,7 @@ A temporal sigma-delta converter consists of an oversampled modulator followed b
 where $x_n$ is the input, $v_n$ the accumulator state, $y_n$ the output, and $Q$ the quantizer. Two elements of \eqref{eq:loop} are of interest: a state that accumulates the difference between the input and the previous output, and a quantizer that discards information.
 
 \subsection{Feistel Networks}
-A Feistel network is a multi-round structure that divides the input block into two parts, operates on only one of them in each round, and swaps the halves between rounds \cite{thakor2020}. The structure is invertible even when its round functions are not \cite{beyne2023}. This property makes it possible to place a lossy quantizer inside a round function.
-
-Since a Feistel structure applies non-linearity to only one half of the state in each round, it usually needs more rounds than a substitution-permutation network to keep a comparable safety margin \cite{thakor2020}. The round function itself can be very small. Simon, for example, follows a Feistel structure whose round function is built from word rotations, a bitwise AND, and XOR \cite{leurent2021}.
+In a Feistel network, the block is split into a left and a right half, each round works on only one of them, and the two halves then trade places \cite{thakor2020}. The structure is invertible even when its round functions are not \cite{beyne2023}. This property makes it possible to place a lossy quantizer inside a round function. The price is that only half of the state passes through the non-linear function in a round, so a Feistel cipher typically needs more rounds than a substitution-permutation network to reach a similar safety margin \cite{thakor2020}. The round function itself can be very small. Simon, for example, follows a Feistel structure whose round function is built from word rotations, a bitwise AND, and XOR \cite{leurent2021}.
 
 \subsection{Differential Probability and Avalanche Criteria}
 For a round function $R$, the probability that an input difference $\delta$ leads to an output difference $\delta'$ is \cite{leurent2021}
