@@ -1,0 +1,5 @@
+correctness: ok (16 variants x 10000 blocks)
+avalanche: done
+sac: done
+collisions: done
+differential: done
