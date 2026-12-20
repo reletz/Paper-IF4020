@@ -4,20 +4,20 @@
 \input{sections/gen/tab_avalanche}
 
 \subsection{Effect of the Sigma-Delta Loop (RQ1)}
-Fig.~\ref{fig:av8} and Table~\ref{tab:avalanche} show that the loop speeds up diffusion. With a bijective quantizer and three rounds, SD1 changes 43.88\% of the ciphertext bits for a one-bit plaintext change, while SP changes 26.70\%. Both use eight quantizer evaluations per call. At equal cost with sixteen evaluations, SD2 reaches 49.84\% after three rounds and SPSP 43.91\%. SPSP needs a fourth round to reach a comparable value (49.92\%).
+Fig.~\ref{fig:av8} and Table~\ref{tab:avalanche} show that the loop speeds up diffusion. With a bijective quantizer and three rounds, SD1 changes 43.88\% of the ciphertext bits for a one-bit plaintext change, while SP changes 26.70\%. Both use eight quantizer evaluations per call. With sixteen evaluations each, SD2 reaches 49.84\% after three rounds and SPSP 43.91\%. SPSP needs a fourth round to reach a comparable value (49.92\%).
 
-The SAC results in Table~\ref{tab:sac} give the same ordering for the cheaper pair. For $b = 8$, SD1 leaves only one cell outside the $4\sigma$ limit after five rounds, where SP still has 2597. SP needs six rounds to pass. The advantage is smaller for the more expensive pair. SPSP and SD2 both pass at four rounds, but after three rounds SD2 has only 7 deviating cells against 4097 for SPSP.
+The SAC results in Table~\ref{tab:sac} give the same ordering for the pair with eight evaluations. For $b = 8$, SD1 leaves only one cell outside the $4\sigma$ limit after five rounds, where SP still has 2597. SP needs six rounds to pass. The advantage is smaller for the pair with sixteen evaluations. SPSP and SD2 both pass at four rounds, but after three rounds SD2 has only 7 deviating cells against 4097 for SPSP.
 
 \input{sections/gen/tab_sac}
 
-The answer to RQ1 is therefore positive for diffusion. The loop saves about one round when compared at equal cost. The reason is the state carried from sample to sample: a change in one input byte alters the accumulator, and through it every later output in the same call. SP has no such path, and only the transposition and the Feistel structure spread a change.
+The answer to RQ1 is therefore positive for diffusion. For an equal number of quantizer evaluations, the loop saves about one round. The reason is the state carried from sample to sample: a change in one input byte alters the accumulator, and through it every later output in the same call. SP has no such path, and only the transposition and the Feistel structure spread a change.
 
 At the full 16 rounds, the difference disappears. All variants change between 49.97\% and 50.02\% of the bits, and none has more than one SAC cell outside the limit, which is what chance alone would produce. The loop improves how quickly the cipher diffuses, not how well it diffuses in the end.
 
 \subsection{Effect of the Quantizer Resolution (RQ2)}
 \input{sections/gen/fig_avalanche4}
 
-Reducing $b$ slows diffusion in every variant. After four rounds, going from $b = 8$ to $b = 4$ lowers the plaintext avalanche effect of SP from 42.45\% to 33.25\%, of SPSP from 49.92\% to 43.13\%, of SD1 from 49.67\% to 44.77\%, and of SD2 from 49.98\% to 46.70\%. The step from $b = 8$ to $b = 7$ costs less than one percentage point in each case. Fig.~\ref{fig:av4} shows that even at $b = 4$ the two loop variants stay above their counterparts of equal cost.
+Reducing $b$ slows diffusion in every variant. After four rounds, going from $b = 8$ to $b = 4$ lowers the plaintext avalanche effect of SP from 42.45\% to 33.25\%, of SPSP from 49.92\% to 43.13\%, of SD1 from 49.67\% to 44.77\%, and of SD2 from 49.98\% to 46.70\%. The step from $b = 8$ to $b = 7$ costs less than one percentage point in each case. Fig.~\ref{fig:av4} shows that even at $b = 4$ the two loop variants stay above their counterparts with the same number of evaluations.
 
 The SAC results are more sensitive than the averages. At $b = 4$, no variant passes after six rounds: SP still has 7628 deviating cells, SPSP 3612, SD1 2662, and SD2 1632.
 
@@ -38,11 +38,18 @@ The exhaustive results on the scaled-down function in Table~\ref{tab:differentia
 
 At $b = 4$, the maximum differential probability is 0.0938 for SP, 0.1090 for SPSP, 0.0825 for SD1, and 0.0147 for SD2. At $b = 8$, however, the order of the costlier pair is reversed: SPSP reaches 0.0037 and SD2 0.0050. SD1 is better than SP at both ends (0.0265 against 0.0703 at $b = 8$). The loop is thus not better in every respect. Its main benefit for differential behaviour appears when the quantizer is lossy.
 
-The value of 0.0703 for SP at $b = 8$ also points to a flaw of the quantizer. It equals $18/256$, the maximum differential probability of the composition $S \circ S$, which we computed to be much weaker than the $4/256$ of $S$ alone. A future version should not use $S(S(v))$ as its bijective quantizer.
+The value of 0.0703 for SP at $b = 8$ also points to a flaw of the quantizer. It equals $18/256$, the maximum differential probability of the composition $S \circ S$, which is much weaker than the $4/256$ of $S$ alone (Table~\ref{tab:quantizer}). A future version should not use $S(S(v))$ as its bijective quantizer.
+
+\subsection{Speed}
+\input{sections/gen/tab_speed}
+
+Table~\ref{tab:speed} shows that an equal number of quantizer evaluations does not mean an equal running time. SD1 reaches 51.98~MiB/s against 117.71~MiB/s for SP, and SD2 reaches 30.07~MiB/s against 63.03~MiB/s for SPSP. A likely reason is that each step of the loop needs the previous output, so its table lookups cannot overlap in the processor, while the eight lookups of a substitution layer are independent of each other.
+
+This changes the reading of RQ1. SD1 needs about the same number of rounds as SPSP to reach a given avalanche value, and it is slower. SD2 reaches full avalanche in three rounds and SPSP in four, but a round of SD2 takes about twice as long. In software, the loop therefore does not pay for its diffusion advantage.
 
 \subsection{Discussion}
-For the choice of parameters, SD2 with a 7-bit quantizer is a reasonable compromise among the settings studied. It reaches full avalanche after three to four rounds, which leaves a wide margin within 16 rounds, and its maximum differential probability on the scaled-down model (0.0049) is close to the best value measured, 0.0037 for SPSP with a bijective quantizer. A 4-bit quantizer brings no advantage in any of our measurements. It diffuses more slowly, and it raises the differential probability of every variant.
+The choice of parameters depends on what is valued. With a bijective quantizer, SPSP is the better option among those studied: it is about twice as fast as SD2 and has a lower differential probability on the scaled-down model (0.0037 against 0.0050). The loop is worth its cost mainly when the quantizer is lossy. With $b = 7$, SD2 has a maximum differential probability of 0.0049, while SPSP has 0.0168. Still, SD2 with $b = 7$ improves on SPSP with $b = 8$ only in the number of rounds needed to diffuse, and the speed results show that this does not save time. A 4-bit quantizer brings no clear advantage in our measurements. It diffuses more slowly, and it raises the differential probability of every variant.
 
 In the work of Luo \textit{et al.}, the quantization noise is definite for a given input and a fixed modulator \cite{luo2024}. The loop used here is deterministic as well, and its unpredictability comes only from the round key that enters the quantizer. The measurements show that such a keyed loop can act as a diffusion component inside a cipher. They do not show that it would improve a transmission system like theirs, which we did not implement or test.
 
-The study has clear limits. Avalanche and SAC results are necessary properties and do not prove security. We did not bound differential probabilities over several rounds, and we did not perform linear cryptanalysis or any key recovery analysis. The exhaustive differential results come from a 16-bit model that may not scale to the 64-bit function. Speed and hardware area were not measured. The loop is also inherently serial, since each step needs the previous output, so it cannot be computed byte by byte in parallel as SP can.
+The study has clear limits. Avalanche and SAC results are necessary properties and do not prove security. We did not bound differential probabilities over several rounds, and we did not perform linear cryptanalysis or any key recovery analysis. The exhaustive differential results come from a 16-bit model that may not scale to the 64-bit function. Hardware area was not measured, and the speed figures come from one unoptimized software implementation on one processor.

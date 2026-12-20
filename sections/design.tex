@@ -14,6 +14,10 @@ Let $S$ be the AES S-box, an invertible non-linear byte substitution \cite{nist1
 \end{equation}
 where $\gg$ denotes a right shift. The inner substitution spreads the input over all eight bits, the shift discards $8-b$ of them, and the outer substitution maps the remaining value back to a full byte. For $b = 8$ the quantizer is bijective. For $b < 8$ it takes $2^b$ distinct values, each with exactly $2^{8-b}$ preimages, so it is lossy but balanced. We study $b \in \{8, 7, 6, 4\}$.
 
+Table~\ref{tab:quantizer} lists the computed properties of these maps. The entry of the difference distribution table (DDT) for $(\delta, \delta')$ counts the inputs $v$ with $Q(v) \oplus Q(v \oplus \delta) = \delta'$. The bijective quantizer $Q_8$ equals $S \circ S$, and its largest entry, 18, is far above the 4 of $S$ and also above those of $Q_7$ and $Q_6$. It is therefore a weak choice on its own. We keep it because it is the reference point of the same construction with no bits discarded.
+
+\input{sections/gen/tab_quantizer}
+
 \subsection{Sigma-Delta Round Function}
 The 64-bit input of $F$ is treated as a stream of eight 8-bit samples $x_0, \dots, x_7$, and the round key as eight bytes $k_0, \dots, k_7$. The loop of \eqref{eq:loop} is turned into modular arithmetic, with the key entering the quantizer:
 \begin{equation}
@@ -52,8 +56,19 @@ for $n = 0, \dots, 8p-1$, starting from $v_{-1} = y_{-1} = 0$. Fig.~\ref{fig:loo
 
 The output bytes then pass through a fixed bit transposition $T$, which moves bit $j$ of byte $i$ to bit $i$ of byte $j$. Each byte therefore contributes one bit to each of the eight output bytes.
 
+\subsection{Invertibility of the Loop}
+A Feistel network does not need an invertible $F$, but whether $F$ is a bijection decides whether two inputs can collide. Consider the loop with $b = 8$ and a fixed key. For $p = 1$ all outputs are kept. From $y_n$ one recovers $v_n = Q_8^{-1}(y_n) \oplus k_n$, and then
+\begin{equation}
+  x_n = (v_n - v_{n-1} + y_{n-1}) \bmod 256.
+\end{equation}
+Every output thus has exactly one input, so SD1 with $b = 8$ is a bijection. For $p = 2$ only $y_8, \dots, y_{15}$ are kept. The same relation gives $x_1, \dots, x_7$ from $n = 9, \dots, 15$, but the remaining byte has to satisfy
+\begin{equation}
+  x_0 = (v_8 - v_7 + y_7) \bmod 256,
+\end{equation}
+where $v_7$ and $y_7$ themselves depend on $x_0$. Nothing forces this equation to have exactly one solution, and the collisions reported in Section~\ref{sec:results} show that SD2 is indeed not a bijection. The transposition $T$ only reorders bits and changes neither conclusion.
+
 \subsection{Variants}
-To isolate the effect of the loop, the same cipher is built with four round functions, listed in Table~\ref{tab:variants}. SP is the baseline without the accumulator and the feedback: each input byte is XORed with a key byte, quantized, and transposed. SD1 and SD2 are the loop with $p = 1$ and $p = 2$. Because SD2 evaluates the quantizer twice as often as SP, we add SPSP, which applies the SP layer twice with the same round key. The fair comparisons are therefore SD1 against SP and SD2 against SPSP.
+To isolate the effect of the loop, the same cipher is built with four round functions, listed in Table~\ref{tab:variants}. SP is the baseline without the accumulator and the feedback: each input byte is XORed with a key byte, quantized, and transposed. SD1 and SD2 are the loop with $p = 1$ and $p = 2$. Because SD2 evaluates the quantizer twice as often as SP, we add SPSP, which applies the SP layer twice with the same round key. We therefore compare SD1 with SP and SD2 with SPSP, which use the same number of quantizer evaluations. Their running times are compared separately in Section~\ref{sec:results}.
 
 \begin{table}[tbp]
 \caption{Round function variants}

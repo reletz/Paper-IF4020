@@ -1,7 +1,7 @@
 \begin{figure}[tbp]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=\columnwidth, height=0.72\columnwidth, xlabel={Rounds}, ylabel={Changed output bits (\%)}, xmin=1, xmax=8, ymin=0, ymax=55, grid=major, legend pos=south east, legend style={font=\footnotesize}]
+\begin{axis}[width=\columnwidth, height=0.72\columnwidth, xlabel={Rounds}, ylabel={Changed output bits (\%)}, xmin=1, xmax=8, ymin=0, ymax=55, grid=major, legend columns=4, legend style={font=\footnotesize, at={(0.5,1.03)}, anchor=south}]
 \addplot[blue, mark=o] coordinates {(1,2.3801) (2,10.3333) (3,26.7005) (4,42.4479) (5,49.0469) (6,49.9635) (7,50.0030) (8,49.9833)};
 \addlegendentry{SP}
 \addplot[red, mark=square] coordinates {(1,7.3486) (2,25.9341) (3,43.9062) (4,49.9180) (5,49.9870) (6,50.0154) (7,50.0157) (8,50.0019)};

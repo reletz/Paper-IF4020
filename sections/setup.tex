@@ -1,5 +1,5 @@
 \section{Experimental Setup}\label{sec:setup}
-The cipher and all tests are written in C++17. Test data come from the 64-bit Mersenne Twister with fixed seeds, so every number in this paper can be reproduced. Each of the 16 combinations of round function and quantizer resolution is first checked by encrypting and decrypting 10\,000 random blocks. All of them recover the plaintext.
+The cipher and all tests are written in C++17. Test data come from the 64-bit Mersenne Twister with fixed seeds, so all results except the speed figures can be reproduced exactly. Each of the 16 combinations of round function and quantizer resolution is first checked by encrypting and decrypting 10\,000 random blocks. All of them recover the plaintext.
 
 \subsection{Avalanche Effect and SAC}
 For the avalanche effect, we take 1000 random pairs of key and plaintext. Each of the 128 plaintext bits and each of the 128 key bits is flipped in turn, and we record the percentage of ciphertext bits that change. The test is repeated with the cipher reduced to $r = 1, \dots, 16$ rounds.
@@ -15,3 +15,6 @@ from 4096 random pairs of input and round key. We report the maximum and the mea
 
 \subsection{Scaled-Down Differential Analysis}
 The differential probability in \eqref{eq:dp} \cite{leurent2021} cannot be computed exhaustively for a 64-bit function. We therefore build a 16-bit version of $F$ with two sample bytes and two key bytes, in which the transposition is replaced by an exchange of one nibble between the bytes. For each variant we evaluate all $2^{16}$ inputs and all $2^{16}-1$ non-zero input differences, and record the fraction of the output space that is reached, the maximum differential probability, and the maximum probability of a zero output difference. The values are averaged over 8 random keys.
+
+\subsection{Speed}
+Speed is measured on a single thread of an Intel Core i5-12500H, with GCC 16.2.1 and the options \texttt{-O3 -march=native}. Each variant encrypts $2^{19}$ blocks with 16 rounds, and every ciphertext is used as the next plaintext. We report the median of five runs. The implementation is straightforward C++ without bit slicing or vector instructions.
