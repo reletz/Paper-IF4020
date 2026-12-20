@@ -50,7 +50,7 @@ def figure(name, caption, label, axis, series):
         "\\centering",
         "\\begin{tikzpicture}",
         "\\begin{axis}[width=\\columnwidth, height=0.72\\columnwidth, " + axis +
-        ", grid=major, legend pos=south east, legend style={font=\\footnotesize}]",
+        ", grid=major, legend columns=4, legend style={font=\\footnotesize, at={(0.5,1.03)}, anchor=south}]",
     ]
     for core, points in series:
         coords = " ".join(f"({x},{y})" for x, y in points)
@@ -120,6 +120,42 @@ table(
         for b in BITS
     ],
 )
+
+names = {"S": "$S$", "8": "$Q_8$", "7": "$Q_7$", "6": "$Q_6$", "4": "$Q_4$"}
+quant = [
+    "\\begin{table}[tbp]",
+    "\\caption{Computed properties of the AES S-box and the quantizers (DDT counts out of 256)}",
+    "\\label{tab:quantizer}",
+    "\\centering",
+    "\\begin{tabular}{lrrr}",
+    "\\toprule",
+    "Map & Distinct outputs & Max. DDT & Max. DDT, $\\delta'{=}0$ \\\\",
+    "\\midrule",
+    *[
+        f"{names[r['quantizer']]} & {r['distinct_outputs']} & {r['max_ddt']} & {r['max_collision_ddt']} \\\\"
+        for r in load("quantizer.csv")
+    ],
+    "\\bottomrule",
+    "\\end{tabular}",
+    "\\end{table}",
+]
+(out / "tab_quantizer.tex").write_text("\n".join(quant) + "\n")
+
+speed = [
+    "\\begin{table}[tbp]",
+    "\\caption{Single-thread encryption speed with 16 rounds}",
+    "\\label{tab:speed}",
+    "\\centering",
+    "\\begin{tabular}{lr}",
+    "\\toprule",
+    "F & Median speed (MiB/s) \\\\",
+    "\\midrule",
+    *[f"{r['core']} & {r['median_mib_per_s']} \\\\" for r in load("speed.csv")],
+    "\\bottomrule",
+    "\\end{tabular}",
+    "\\end{table}",
+]
+(out / "tab_speed.tex").write_text("\n".join(speed) + "\n")
 
 figure(
     "fig_differential.tex",

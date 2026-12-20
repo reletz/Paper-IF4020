@@ -1,0 +1,6 @@
+quantizer,distinct_outputs,max_ddt,max_collision_ddt
+S,256,4,0
+8,256,18,0
+7,128,12,4
+6,64,14,8
+4,16,24,24
