@@ -49,7 +49,7 @@ def figure(name, caption, label, axis, series):
         "\\begin{figure}[tbp]",
         "\\centering",
         "\\begin{tikzpicture}",
-        "\\begin{axis}[width=\\columnwidth, height=0.72\\columnwidth, " + axis +
+        "\\begin{axis}[width=\\columnwidth, height=0.62\\columnwidth, " + axis +
         ", grid=major, legend columns=4, legend style={font=\\footnotesize, at={(0.5,1.03)}, anchor=south}]",
     ]
     for core, points in series:
